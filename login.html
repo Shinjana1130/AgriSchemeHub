@@ -1,0 +1,31 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card">
+  <h2>Login</h2>
+  <p class="muted">Welcome back! Please login to continue.</p>
+
+  <form method="POST">
+    <label>Email</label>
+    <input type="email" name="email" placeholder="Enter your email" required>
+
+    <label>Password</label>
+    <input type="password" name="password" placeholder="Enter your password" required>
+
+    <button type="submit" class="btn full">Login</button>
+  </form>
+
+  <div class="divider">OR</div>
+
+  <!-- ✅ Google Login UI button (real integration next step) -->
+  <button class="btn google full">
+    <img src="https://img.icons8.com/color/48/google-logo.png" />
+    Login with Google
+  </button>
+
+  <p class="muted center">
+    New here? <a href="/register">Create an account</a>
+  </p>
+</div>
+
+{% endblock %}

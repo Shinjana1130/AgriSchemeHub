@@ -1,0 +1,32 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card" style="max-width:800px;">
+  <h2 style="color:#1f7a2e;">{{ scheme[1] }}</h2>
+
+  <p><b>Category:</b> {{ scheme[2] }}</p>
+  <p><b>State:</b> {{ scheme[3] }}</p>
+  <p><b>Last Date:</b> {{ scheme[8] }}</p>
+
+  <hr style="margin:15px 0;">
+
+  <h3>📌 Description</h3>
+  <p class="muted">{{ scheme[4] }}</p>
+
+  <h3>✅ Eligibility</h3>
+  <p class="muted">{{ scheme[5] }}</p>
+
+  <h3>🎁 Benefits</h3>
+  <p class="muted">{{ scheme[6] }}</p>
+
+  <h3>📄 Required Documents</h3>
+  <p class="muted">{{ scheme[7] }}</p>
+
+  <div style="margin-top:20px; display:flex; gap:10px;">
+    <a href="/schemes" class="btn btn-outline">⬅ Back</a>
+    <a href="/apply/{{ scheme[0] }}" class="btn">📝 Apply Now</a>
+
+  </div>
+</div>
+
+{% endblock %}

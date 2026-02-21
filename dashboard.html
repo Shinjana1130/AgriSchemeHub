@@ -1,0 +1,34 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="dashboard">
+  <h2>Welcome, {{ name }} 👩‍🌾✅</h2>
+  <p class="muted">You are successfully logged in. Explore schemes below.</p>
+
+  <div class="grid">
+
+    <div class="dash-card">
+      <h3>📢 View Schemes</h3>
+      <p class="muted">Check latest government and private sector schemes.</p>
+      <a class="btn full-btn" href="/schemes">Explore</a>
+      
+
+    </div>
+
+    <div class="dash-card">
+      <h3>📝 Apply for Scheme</h3>
+      <p class="muted">Submit your application with required documents.</p>
+      <a class="btn full-btn" href="#">Apply</a>
+    </div>
+
+    <div class="dash-card">
+      <h3>📄 My Applications</h3>
+      <p class="muted">Track status of your scheme applications.</p>
+      <a class="btn full-btn" href="/my_applications">Check</a>
+
+    </div>
+
+  </div>
+</div>
+
+{% endblock %}

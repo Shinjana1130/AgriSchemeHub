@@ -1,0 +1,48 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 style="color:#1f7a2e;">📢 Latest Farmer Schemes</h2>
+<p class="muted">Search and filter schemes available for farmers.</p>
+
+<div class="card" style="max-width:100%;">
+  <form method="GET" style="display:flex; gap:10px; flex-wrap:wrap;">
+    <input type="text" name="search" placeholder="Search scheme name..."
+           value="{{ search }}" style="flex:1; min-width:200px;">
+
+    <select name="category" style="padding:12px; border-radius:12px; border:1px solid #ccc;">
+      <option value="">All Categories</option>
+      {% for c in categories %}
+        <option value="{{ c }}" {% if category == c %}selected{% endif %}>{{ c }}</option>
+      {% endfor %}
+    </select>
+
+    <select name="state" style="padding:12px; border-radius:12px; border:1px solid #ccc;">
+      <option value="">All States</option>
+      {% for s in states %}
+        <option value="{{ s }}" {% if state == s %}selected{% endif %}>{{ s }}</option>
+      {% endfor %}
+    </select>
+
+    <button class="btn">Search</button>
+  </form>
+</div>
+
+<div class="grid">
+  {% for sch in schemes %}
+  <div class="dash-card">
+    <h3>{{ sch[1] }}</h3>
+    <p><b>Category:</b> {{ sch[2] }}</p>
+    <p><b>State:</b> {{ sch[3] }}</p>
+    <p class="muted">{{ sch[4][:90] }}...</p>
+    <p><b>Last Date:</b> {{ sch[5] }}</p>
+
+    <a href="/scheme/{{ sch[0] }}" class="btn-small">View Details</a>
+  </div>
+  {% endfor %}
+</div>
+
+{% if schemes|length == 0 %}
+  <p class="muted center">❌ No schemes found. Try another search.</p>
+{% endif %}
+
+{% endblock %}

@@ -1,0 +1,47 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card" style="max-width:700px;">
+  <h2 style="color:#1f7a2e;">📝 Apply for Scheme</h2>
+  <p class="muted">
+    Scheme: <b>{{ scheme[1] }}</b> ({{ scheme[2] }} - {{ scheme[3] }})
+  </p>
+
+  <form method="POST" enctype="multipart/form-data">
+
+    <label>Full Name</label>
+    <input type="text" name="full_name" placeholder="Enter full name" required>
+
+    <label>Mobile Number</label>
+    <input type="text" name="phone" placeholder="Enter mobile number" required>
+
+    <label>Address</label>
+    <input type="text" name="address" placeholder="Enter full address" required>
+
+    <hr style="margin:15px 0;">
+
+    <h3 style="color:#1f7a2e;">📄 Upload Required Documents</h3>
+    <p class="muted">Upload clear images or PDF files.</p>
+
+    <label>Aadhaar Card</label>
+    <input type="file" name="aadhaar" accept=".jpg,.jpeg,.png,.pdf">
+
+    <label>Land Proof</label>
+    <input type="file" name="land" accept=".jpg,.jpeg,.png,.pdf">
+
+    <label>Bank Passbook</label>
+    <input type="file" name="bank" accept=".jpg,.jpeg,.png,.pdf">
+
+    <label>Photo</label>
+    <input type="file" name="photo" accept=".jpg,.jpeg,.png">
+
+    <button type="submit" class="btn full" style="margin-top:15px;">✅ Submit Application</button>
+  </form>
+
+  <div style="margin-top:15px;">
+    <a href="/scheme/{{ scheme[0] }}" class="btn btn-outline full">⬅ Back to Scheme</a>
+  </div>
+
+</div>
+
+{% endblock %}

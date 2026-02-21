@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="card">
+  <h2>🔐 Admin Login</h2>
+  <p class="muted">Only admins can access control panel.</p>
+
+  <form method="POST">
+    <label>Email</label>
+    <input type="email" name="email" required placeholder="Enter admin email">
+
+    <label>Password</label>
+    <input type="password" name="password" required placeholder="Enter admin password">
+
+    <button class="btn full">Login as Admin</button>
+  </form>
+
+  <p class="muted center" style="margin-top:15px;">
+    Back to <a href="/">Home</a>
+  </p>
+</div>
+
+{% endblock %}

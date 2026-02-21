@@ -1,0 +1,144 @@
+{% extends "base.html" %}
+{% block content %}
+
+<h2 style="color:#1f7a2e;">👨‍💼 Admin Panel</h2>
+<p class="muted">Manage schemes and farmer applications.</p>
+
+<a href="/admin_logout" class="btn-small">Logout Admin</a>
+<a href="/admin_export_applications" class="btn-small" style="margin-left:10px;">
+  📤 Export Applications
+</a>
+
+
+<hr style="margin:20px 0;">
+
+<!-- ✅ Add New Scheme -->
+<div class="card" style="max-width:900px;">
+  <h3 style="color:#1f7a2e;">➕ Add New Scheme</h3>
+
+  <form method="POST" action="/admin_add_scheme">
+
+    <label>Scheme Title</label>
+    <input type="text" name="title" required>
+
+    <label>Category</label>
+    <input type="text" name="category" required placeholder="Loan / Subsidy / Insurance">
+
+    <label>State</label>
+    <input type="text" name="state" required placeholder="All India / Tamil Nadu / Kerala">
+
+    <label>Description</label>
+    <input type="text" name="description" required>
+
+    <label>Eligibility</label>
+    <input type="text" name="eligibility" required>
+
+    <label>Benefits</label>
+    <input type="text" name="benefits" required>
+
+    <label>Required Documents</label>
+    <input type="text" name="documents" required>
+
+    <label>Last Date</label>
+    <input type="text" name="last_date" placeholder="Open / 2026-03-01">
+
+    <button class="btn full" style="margin-top:10px;">✅ Add Scheme</button>
+  </form>
+</div>
+
+<hr style="margin:20px 0;">
+
+<!-- ✅ Schemes List -->
+<h3 style="color:#1f7a2e;">📢 All Schemes</h3>
+<div class="grid">
+  {% for s in schemes %}
+  <div class="dash-card">
+    <h3>{{ s[1] }}</h3>
+    <p><b>Category:</b> {{ s[2] }}</p>
+    <p><b>State:</b> {{ s[3] }}</p>
+    <p class="muted">{{ s[4][:70] }}...</p>
+    <a href="/admin_delete_scheme/{{ s[0] }}" class="btn-small"
+       onclick="return confirm('Are you sure to delete this scheme?')">
+       🗑 Delete
+    </a>
+  </div>
+  {% endfor %}
+</div>
+
+<hr style="margin:20px 0;">
+
+<!-- ✅ Applications List -->
+<h3 style="color:#1f7a2e;">📄 Farmer Applications</h3>
+
+<div class="grid">
+  {% for a in applications %}
+  <div class="dash-card">
+    <h3>👨‍🌾 {{ a[1] }}</h3>
+    <p><b>Phone:</b> {{ a[2] }}</p>
+    <p><b>Scheme:</b> {{ a[3] }}</p>
+    <p><b>Status:</b> <b style="color:#1f7a2e;">{{ a[4] }}</b></p>
+    <p class="muted"><b>Applied:</b> {{ a[5] }}</p>
+
+    <hr style="margin:12px 0;">
+
+    <h4 style="color:#1f7a2e;">📂 Uploaded Documents</h4>
+
+    
+    
+    <p>
+  <b>Aadhaar:</b>
+  {% if a[6] %}
+    <a href="{{ url_for('static', filename='uploads/' + a[6]) }}" target="_blank">View</a> |
+    <a href="{{ url_for('static', filename='uploads/' + a[6]) }}" download>Download</a>
+  {% else %}
+    <span class="muted">Not Uploaded</span>
+  {% endif %}
+</p>
+
+<p>
+  <b>Land Proof:</b>
+  {% if a[7] %}
+    <a href="{{ url_for('static', filename='uploads/' + a[7]) }}" target="_blank">View</a> |
+    <a href="{{ url_for('static', filename='uploads/' + a[7]) }}" download>Download</a>
+  {% else %}
+    <span class="muted">Not Uploaded</span>
+  {% endif %}
+</p>
+
+<p>
+  <b>Bank Passbook:</b>
+  {% if a[8] %}
+    <a href="{{ url_for('static', filename='uploads/' + a[8]) }}" target="_blank">View</a> |
+    <a href="{{ url_for('static', filename='uploads/' + a[8]) }}" download>Download</a>
+  {% else %}
+    <span class="muted">Not Uploaded</span>
+  {% endif %}
+</p>
+
+<p>
+  <b>Photo:</b>
+  {% if a[9] %}
+    <a href="{{ url_for('static', filename='uploads/' + a[9]) }}" target="_blank">View</a> |
+    <a href="{{ url_for('static', filename='uploads/' + a[9]) }}" download>Download</a>
+  {% else %}
+    <span class="muted">Not Uploaded</span>
+  {% endif %}
+</p>
+
+      
+
+    <form method="POST" action="/admin_update_status/{{ a[0] }}">
+      <select name="status" style="padding:10px; border-radius:12px; width:100%; margin-top:10px;">
+        <option value="Pending" {% if a[4]=="Pending" %}selected{% endif %}>Pending</option>
+        <option value="Approved" {% if a[4]=="Approved" %}selected{% endif %}>Approved</option>
+        <option value="Rejected" {% if a[4]=="Rejected" %}selected{% endif %}>Rejected</option>
+      </select>
+
+      <button class="btn full" style="margin-top:10px;">Update Status</button>
+    </form>
+  </div>
+  {% endfor %}
+</div>
+
+
+{% endblock %}
